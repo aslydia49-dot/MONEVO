@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>FinWise — Competition Prototype</title>
+<style>
+:root{--blue:#2457ff;--ink:#101828;--muted:#667085;--bg:#f5f7fb;--card:#fff;--line:#e8ebf2;--green:#12b76a;--orange:#f79009}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial;background:var(--bg);color:var(--ink)}
+button,input{font:inherit}.app{display:flex;min-height:100vh}.sidebar{width:245px;background:#fff;border-right:1px solid var(--line);padding:25px 16px;position:fixed;height:100vh}.brand{font-size:25px;font-weight:900;color:var(--blue);padding:0 12px 30px}.brand span{color:var(--ink)}.navbtn{display:block;width:100%;text-align:left;padding:13px 14px;border:0;background:none;border-radius:11px;color:#667085;font-weight:650;margin:4px 0;cursor:pointer}.navbtn.active,.navbtn:hover{background:#eef3ff;color:var(--blue)}.profile{position:absolute;bottom:22px;left:20px;right:20px;background:#f7f8fc;border-radius:14px;padding:12px}.avatar{width:36px;height:36px;border-radius:50%;background:#dce5ff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:var(--blue)}
+main{margin-left:245px;width:calc(100% - 245px);padding:30px 4%}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}.pill{background:#eef3ff;color:var(--blue);padding:8px 12px;border-radius:20px;font-size:13px;font-weight:700}.page{display:none}.page.active{display:block;animation:fade .35s}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid2{display:grid;grid-template-columns:1.4fr .8fr;gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 25px #10182808}.hero{background:linear-gradient(135deg,#edf2ff,#fff);border-radius:25px;padding:38px;display:flex;justify-content:space-between;align-items:center;gap:25px}.hero h1{font-size:44px;line-height:1.05;margin:8px 0 12px}.hero p{color:var(--muted);max-width:600px;line-height:1.6}.btn{border:0;border-radius:11px;padding:12px 18px;font-weight:750;cursor:pointer}.primary{background:var(--blue);color:white}.light{background:#eef3ff;color:var(--blue)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}.stat{background:#fff;border:1px solid var(--line);padding:18px;border-radius:16px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:8px}.up{color:var(--green);font-size:12px;font-weight:700}.scorebox{width:190px;height:190px;border-radius:50%;background:conic-gradient(var(--blue) 78%,#e9edf5 0);display:flex;align-items:center;justify-content:center;margin:auto}.scoreinner{width:145px;height:145px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}.scoreinner b{font-size:40px;color:var(--blue)}.progress{height:9px;background:#edf0f5;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:var(--blue);border-radius:20px;transition:width 1s}.expense{display:flex;align-items:center;gap:12px;margin:15px 0}.icon{width:38px;height:38px;background:#f1f4ff;border-radius:10px;display:flex;align-items:center;justify-content:center}.expense div:nth-child(2){flex:1}.bar{height:7px;background:#edf0f5;border-radius:10px;margin-top:7px}.bar i{display:block;height:100%;background:var(--blue);border-radius:10px}.input{width:100%;padding:13px;border:1px solid #d9dee8;border-radius:10px;margin:7px 0 15px}.result{margin-top:15px;background:#eef3ff;padding:17px;border-radius:14px}.challenge{position:relative;overflow:hidden}.challenge .badge{position:absolute;right:18px;top:18px;background:#fff0d9;color:#b54708;padding:7px 9px;border-radius:20px;font-size:11px;font-weight:800}.academy{min-height:150px}.tag{font-size:11px;background:#eef3ff;color:var(--blue);padding:5px 8px;border-radius:12px;font-weight:800}.chat{height:360px;background:#f7f8fc;border-radius:17px;padding:18px;overflow:auto}.bubble{max-width:78%;padding:12px 15px;border-radius:15px;margin:9px 0;line-height:1.45}.bot{background:#fff;border:1px solid var(--line)}.user{background:var(--blue);color:#fff;margin-left:auto}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.chip{border:1px solid #dbe2f4;background:#fff;padding:8px 10px;border-radius:20px;color:#475467;cursor:pointer}.login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#eaf0ff,#fff)}.loginbox{width:min(430px,92%);background:white;border:1px solid var(--line);border-radius:25px;padding:35px;box-shadow:0 20px 60px #2457ff18}.loginbox h1{color:var(--blue)}.hidden{display:none!important}h2{margin:0 0 6px}h3{margin-top:0}.muted{color:var(--muted)}.mini{font-size:12px;color:var(--muted)}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:11px;border-bottom:1px solid var(--line)}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.sidebar{width:75px}.brand{font-size:0}.brand:first-letter{font-size:25px}.navbtn{font-size:0;text-align:center}.navbtn::first-letter{font-size:18px}.profile{display:none}main{margin-left:75px;width:calc(100% - 75px)}.grid,.stats{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.hero{flex-direction:column}.hero h1{font-size:36px}}
+@media(max-width:600px){main{padding:20px 3%}.grid,.stats{grid-template-columns:1fr}.top{align-items:flex-start}.scorebox{width:160px;height:160px}.scoreinner{width:120px;height:120px}}
+</style>
+</head>
+<body>
+
+<div id="login" class="login">
+<div class="loginbox">
+<div class="brand" style="padding:0 0 10px">Fin<span>Wise</span></div>
+<h2>Welcome back 👋</h2><p class="muted">Your smarter money journey starts here.</p>
+<label>Email</label><input class="input" id="email" value="student@finwise.app">
+<label>Password</label><input class="input" id="password" type="password" value="finwise123">
+<button class="btn primary" style="width:100%" onclick="enterApp()">Login to FinWise →</button>
+<p class="mini" style="text-align:center;margin-top:18px">Prototype demo • No real financial data is stored</p>
+</div></div>
+
+<div id="app" class="app hidden">
+<aside class="sidebar">
+<div class="brand">Fin<span>Wise</span></div>
+<button class="navbtn active" onclick="showPage('home',this)">🏠 Dashboard</button>
+<button class="navbtn" onclick="showPage('budget',this)">💰 Smart Budget</button>
+<button class="navbtn" onclick="showPage('goals',this)">🎯 Goals</button>
+<button class="navbtn" onclick="showPage('coach',this)">🤖 AI Coach</button>
+<button class="navbtn" onclick="showPage('academy',this)">📚 Academy</button>
+<button class="navbtn" onclick="showPage('challenges',this)">🏆 Challenges</button>
+<div class="profile"><div class="avatar">L</div><span style="margin-left:8px;font-weight:750">Lydia</span><br><span class="mini">Money Smart • Level 4</span></div>
+</aside>
+
+<main>
+<div class="top"><div><h2 id="pageTitle">Good morning, Lydia 👋</h2><span class="muted">Your financial snapshot</span></div><span class="pill">● Demo Mode</span></div>
+
+<section id="home" class="page active">
+<div class="hero"><div><span class="tag">FINANCIAL WELLNESS</span><h1>Make your money<br><span style="color:var(--blue)">work wiser.</span></h1><p>FinWise combines budgeting, goal planning, financial learning, gamification and an AI coach in one simple experience for young adults.</p><button class="btn primary" onclick="showPage('goals')">Create my goal →</button></div>
+<div class="scorebox"><div class="scoreinner"><b>78</b><span class="mini">/ 100 health</span></div></div></div>
+
+<div class="stats"><div class="stat"><small>Monthly income</small><strong>₹15,000</strong><span class="up">↑ 5% this month</span></div><div class="stat"><small>Total spending</small><strong>₹8,250</strong><span class="mini">55% of income</span></div><div class="stat"><small>Saved this month</small><strong>₹4,500</strong><span class="up">On target</span></div><div class="stat"><small>Goal progress</small><strong>25%</strong><span class="mini">Laptop fund</span></div></div>
+
+<div class="grid2"><div class="card"><h3>Expense breakdown</h3>
+<div class="expense"><div class="icon">🍔</div><div>Food<div class="bar"><i style="width:65%"></i></div></div><b>₹2,400</b></div>
+<div class="expense"><div class="icon">🚌</div><div>Travel<div class="bar"><i style="width:38%"></i></div></div><b>₹1,350</b></div>
+<div class="expense"><div class="icon">🛍️</div><div>Shopping<div class="bar"><i style="width:50%"></i></div></div><b>₹1,800</b></div>
+<div class="expense"><div class="icon">📚</div><div>Education<div class="bar"><i style="width:33%"></i></div></div><b>₹1,200</b></div>
+<div class="expense"><div class="icon">📱</div><div>Other<div class="bar"><i style="width:28%"></i></div></div><b>₹1,500</b></div>
+</div>
+<div class="card"><h3>Financial Health</h3><p class="muted">You're doing well. Two small changes can improve your score.</p><p>Saving habit <b style="float:right">82</b></p><div class="progress"><i style="width:82%"></i></div><p>Budget discipline <b style="float:right">75</b></p><div class="progress"><i style="width:75%"></i></div><p>Financial knowledge <b style="float:right">77</b></p><div class="progress"><i style="width:77%"></i></div><div class="result">💡 <b>FinWise tip:</b> Reduce shopping by ₹500 and move it to your laptop goal.</div></div></div>
+</section>
+
+<section id="budget" class="page"><div class="card"><h2>Smart Budget</h2><p class="muted">Build a monthly plan in seconds.</p><label>Monthly income</label><input class="input" id="income" type="number" value="15000"><label>Needs</label><input class="input" id="needs" type="number" value="7000"><label>Wants</label><input class="input" id="wants" type="number" value="3000"><label>Other</label><input class="input" id="other" type="number" value="500"><button class="btn primary" onclick="budget()">Analyze my budget</button><div id="budgetResult"></div></div></section>
+
+<section id="goals" class="page"><div class="card"><h2>Goal Planner 🎯</h2><p class="muted">Turn a dream into a clear monthly action.</p><label>Goal</label><input class="input" id="gname" value="Laptop"><label>Target amount (₹)</label><input class="input" id="target" type="number" value="60000"><label>Already saved (₹)</label><input class="input" id="saved" type="number" value="15000"><label>Months</label><input class="input" id="months" type="number" value="12"><button class="btn primary" onclick="goal()">Create my plan</button><div id="goalResult"></div></div></section>
+
+<section id="coach" class="page"><div class="card"><h2>FinWise AI Coach 🤖</h2><p class="muted">Your friendly financial decision companion.</p><div class="chips"><button class="chip" onclick="quick('How can I save more?')">How can I save more?</button><button class="chip" onclick="quick('I earn ₹15000. Make a plan.')">Make my budget</button><button class="chip" onclick="quick('Explain SIP simply')">Explain SIP</button></div><div class="chat" id="chat"><div class="bubble bot"><b>FinWise Coach</b><br>Hi Lydia! 👋 I can help you budget, save, understand finance and plan your goals. What would you like to work on?</div></div><div style="display:flex;gap:8px;margin-top:10px"><input class="input" id="msg" placeholder="Ask your finance question..." onkeydown="if(event.key==='Enter')ask()"><button class="btn primary" onclick="ask()">Send</button></div></div></section>
+
+<section id="academy" class="page"><h2>FinWise Academy 📚</h2><p class="muted">Learn finance in small, practical lessons.</p><div class="grid"><div class="card academy"><span class="tag">2 MIN</span><h3>Compound Interest</h3><p class="muted">See how your money can grow over time.</p><button class="btn light">Start lesson →</button></div><div class="card academy"><span class="tag">3 MIN</span><h3>SIP Basics</h3><p class="muted">Understand systematic investing in simple words.</p><button class="btn light">Start lesson →</button></div><div class="card academy"><span class="tag">QUIZ</span><h3>Budgeting 101</h3><p class="muted">Test your money-management knowledge.</p><button class="btn light">Take quiz →</button></div></div></section>
+
+<section id="challenges" class="page"><h2>Money Challenges 🏆</h2><p class="muted">Build habits through small wins.</p><div class="grid"><div class="card challenge"><span class="badge">+100 XP</span><h3>7-Day Saver</h3><p class="muted">Save something every day for 7 days.</p><div class="progress"><i style="width:57%"></i></div><p class="mini">4 / 7 days completed</p><button class="btn primary" onclick="challenge(this)">Continue</button></div><div class="card challenge"><span class="badge">+150 XP</span><h3>No-Spend Day</h3><p class="muted">Complete one day without non-essential spending.</p><div class="progress"><i style="width:0%"></i></div><p class="mini">Not started</p><button class="btn primary" onclick="challenge(this)">Start challenge</button></div><div class="card challenge"><span class="badge">+200 XP</span><h3>₹1,000 Goal</h3><p class="muted">Build your first ₹1,000 emergency buffer.</p><div class="progress"><i style="width:70%"></i></div><p class="mini">₹700 / ₹1,000</p><button class="btn primary" onclick="challenge(this)">Keep going</button></div></div><div class="card" style="margin-top:18px"><h3>🏅 Your FinWise Level</h3><p><b>Money Smart — Level 4</b> <span style="float:right">1,240 XP</span></p><div class="progress"><i style="width:72%"></i></div><p class="mini">260 XP to Level 5</p></div></section>
+</main></div>
+
+<script>
+function enterApp(){document.getElementById('login').classList.add('hidden');document.getElementById('app').classList.remove('hidden')}
+function showPage(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');let names={home:'Good morning, Lydia 👋',budget:'Smart Budget',goals:'Goal Planner',coach:'FinWise AI Coach',academy:'FinWise Academy',challenges:'Money Challenges'};document.getElementById('pageTitle').textContent=names[id];window.scrollTo(0,0)}
+function money(n){return '₹'+Math.round(n).toLocaleString('en-IN')}
+function budget(){let i=+income.value,n=+needs.value,w=+wants.value,o=+other.value,s=n+w+o,r=i-s,rate=i?Math.round(r/i*100):0;budgetResult.innerHTML=`<div class="result"><h3>✨ Your plan</h3>Total planned spending: <b>${money(s)}</b><br>Potential savings: <b>${money(r)} (${rate}%)</b><br><br>${r>0?'💡 FinWise recommends moving '+money(Math.max(0,r*0.7))+' into savings automatically.':'⚠️ Your plan is above income. Reduce non-essential spending.'}</div>`}
+function goal(){let t=+target.value,s=+saved.value,m=+months.value,r=Math.max(t-s,0),x=r/m;goalResult.innerHTML=`<div class="result"><h3>🎯 ${gname.value}</h3>Monthly target: <b>${money(x)}</b><br>Remaining: ${money(r)}<br><br><div class="progress"><i style="width:${Math.min(100,s/t*100)}%"></i></div><p class="mini">${Math.round(s/t*100)}% complete</p></div>`}
+function quick(t){msg.value=t;ask()}
+function ask(){let v=msg.value.trim();if(!v)return;chat.innerHTML+=`<div class="bubble user">${v}</div>`;let q=v.toLowerCase(),reply='Start with one clear goal, track your spending weekly, and automate a small amount into savings after income arrives.';if(q.includes('15000'))reply='For ₹15,000/month, a simple starting plan is ₹7,000 needs, ₹3,000 wants, ₹4,500 savings and ₹500 buffer. Adjust this to your actual expenses.';else if(q.includes('sip'))reply='SIP means Systematic Investment Plan. You invest a fixed amount regularly into a mutual fund. The key idea is consistency—not trying to predict the market.';else if(q.includes('save'))reply='Try a 7-day saving challenge: choose a small daily amount, pause one unnecessary purchase, and move the saved amount to your goal immediately.';chat.innerHTML+=`<div class="bubble bot"><b>FinWise Coach</b><br>${reply}</div>`;msg.value='';chat.scrollTop=chat.scrollHeight}
+function challenge(b){b.textContent='✓ In progress';b.style.background='#12b76a';b.style.color='#fff'}
+</script>
+</body></html>
